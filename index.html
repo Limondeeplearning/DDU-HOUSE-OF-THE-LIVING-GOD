@@ -8,26 +8,24 @@
   <meta name="theme-color" content="#f5f5f5">
   <meta property="og:title" content="DDU – House of the Living God Church">
   <meta property="og:description" content="A church family in Cubao, Quezon City. Come as you are.">
-  <meta property="og:image" content="images/gallery/gathering-lg.webp">
+  <meta property="og:image" content="images/events/church-anniv-lg.webp">
   <link rel="icon" href="images/icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="preload" as="image" href="images/collage-tall.webp" media="(max-width: 767px)">
-  <link rel="preload" as="image" href="images/collage-wide.webp" media="(min-width: 768px)">
   <script>document.documentElement.className += ' js';</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
   <canvas class="dust" id="dust" aria-hidden="true"></canvas>
 
-  <!-- FLOATING NAV (70% of screen width) -->
+  <!-- FLOATING NAV: dark pill, 70% of the screen width -->
   <header class="nav-wrap">
     <nav class="nav" id="nav" aria-label="Main">
       <a class="nav__brand" href="#home" aria-label="DDU – House of the Living God, home">
-        <img src="images/logo-sm.webp" alt="House of The Living God Church" width="180" height="83">
+        <span class="nav__badge"><img src="images/mark.svg" alt="" width="435" height="272"></span>
+        <span class="nav__name">House of the Living God</span>
       </a>
       <ul class="nav__links" id="nav-links">
         <li><a href="#home">Home</a></li>
@@ -35,8 +33,8 @@
         <li><a href="#upcoming">Upcoming</a></li>
         <li><a href="#recent">Recent</a></li>
         <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#contact">Talk To Us</a></li>
         <li><a href="#visit">Find Us</a></li>
+        <li class="nav__cta-li"><a class="nav__cta" href="#contact">Talk To Us</a></li>
       </ul>
       <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
         <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
@@ -46,140 +44,173 @@
 
   <main id="main">
 
-    <!-- 1. HEADER / HERO -->
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero__collage" aria-hidden="true"></div>
-      <div class="hero__veil" aria-hidden="true"></div>
-      <div class="mist mist--top" aria-hidden="true"><span></span></div>
-      <div class="wrap hero__grid">
-        <div class="hero__art" data-reveal="scale">
+    <!-- 1. HEADER (pinned scene: the message changes as you scroll) -->
+    <section class="hero pin" id="home" aria-labelledby="hero-title">
+      <div class="pin__stage hero__stage">
+        <div class="mist mist--a" aria-hidden="true"><span></span></div>
+        <div class="hero__art" id="hero-art">
+          <div class="hero__rays" aria-hidden="true"></div>
           <div class="logo3d" id="logo3d">
-            <img class="logo3d__fallback" src="images/mark.webp" alt="" width="410" height="285">
+            <img class="logo3d__fallback" src="images/mark.svg" alt="" width="435" height="272">
           </div>
           <div class="wordmark" aria-hidden="true">
-            <img src="images/word-1.webp" alt="" width="455" height="160">
-            <img src="images/word-2.webp" alt="" width="885" height="125">
+            <img src="images/word-1.svg" alt="" width="447" height="158">
+            <img src="images/word-2.svg" alt="" width="884" height="123">
           </div>
-          <div class="chip chip--a float"><b>16</b><span>years of grace</span></div>
-          <div class="chip chip--b float f2"><span class="dot" aria-hidden="true"></span><span>Everyone is welcome</span></div>
+          <div class="hero__cloud" aria-hidden="true"></div>
         </div>
-        <div class="hero__copy">
-          <p class="eyebrow" data-reveal>Cubao · Quezon City</p>
-          <h1 id="hero-title" data-reveal style="--d:.1s">DDU – House of the <span class="grad">Living God</span></h1>
-          <p class="lead" data-reveal style="--d:.3s">A church family where everyone is welcome. Come as you are, worship with us and find your place in the house of God.</p>
-          <div class="hero__cta" data-reveal style="--d:.42s">
-            <a class="btn btn--primary" href="#visit">Visit us this Sunday</a>
-            <a class="btn btn--ghost" href="#who">Who we are</a>
-          </div>
-        </div>
-      </div>
-      <div class="mist mist--low" aria-hidden="true"><span></span></div>
-      <a class="scrollcue" href="#who" aria-label="Scroll to Who We Are"><span></span></a>
-    </section>
+        <div class="mist mist--b" aria-hidden="true"><span></span></div>
 
-    <!-- 2. WHO WE ARE -->
-    <section class="sec sec--tint win" id="who" aria-labelledby="who-title">
-      <div class="mist" aria-hidden="true"><span></span></div>
-      <div class="wrap who">
-        <div class="who__photo">
-          <img src="images/gallery/worship-lg.webp" alt="Church members praying together near the stage lights" width="960" height="1280" loading="lazy" decoding="async">
-          <div class="verse">
-            <p>“Except the <span class="sc">Lord</span> build the house, they labour in vain that build it.”</p>
-            <span>Psalm 127:1</span>
+        <div class="hero__msg hero__msg--a" id="hero-a">
+          <p class="small">Cubao, Quezon City. A church family gathered around worship, the Word and one another for sixteen years.</p>
+          <h1 id="hero-title" class="big lines">
+            <span class="ln"><span class="dim">DDU – House of the</span></span>
+            <span class="ln"><span>Living God <span class="acc">—</span></span></span>
+          </h1>
+        </div>
+
+        <div class="hero__msg hero__msg--b" id="hero-b">
+          <p class="small">Whoever you are and wherever you come from, there is a seat for you in the house of God.</p>
+          <p class="big lines" role="heading" aria-level="2">
+            <span class="ln"><span class="dim">A family where</span></span>
+            <span class="ln"><span>everyone is <span class="acc">welcome</span></span></span>
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--dark" href="#visit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>Visit us this Sunday</a>
+            <a class="btn btn--link" href="#who">Who we are<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
           </div>
         </div>
-        <div class="who__copy">
-          <p class="eyebrow">Who we are</p>
-          <h2 id="who-title">A family built on <span class="grad">faith and love</span></h2>
-          <p>DDU – House of the Living God Church is a growing church family in Cubao, Quezon City. For sixteen years we have gathered to worship God, learn His Word and care for one another.</p>
-          <p>Whether you are new to faith or have walked with God for years, there is a seat for you here.</p>
-          <ul class="pillars">
-            <li><span class="ico" aria-hidden="true">♪</span><div><h3>Worship</h3><p>We gather to honor God together in song and prayer.</p></div></li>
-            <li><span class="ico" aria-hidden="true">✚</span><div><h3>The Word</h3><p>We grow by studying and living out the Bible.</p></div></li>
-            <li><span class="ico" aria-hidden="true">♥</span><div><h3>Community</h3><p>We walk with each other, in good days and hard ones.</p></div></li>
-          </ul>
-        </div>
+
+        <div class="scrollhint" aria-hidden="true"><span></span>Scroll</div>
       </div>
     </section>
 
-    <!-- 3. UPCOMING EVENTS -->
-    <section class="sec" id="upcoming" aria-labelledby="upcoming-title">
-      <div class="mist" aria-hidden="true"><span></span></div>
+    <!-- 2. WHO WE ARE (expanding window) -->
+    <section class="sec who win" id="who" aria-labelledby="who-title">
       <div class="wrap">
-        <header class="head">
-          <p class="eyebrow">Mark your calendar</p>
-          <h2 id="upcoming-title">Upcoming <span class="grad">events</span></h2>
-        </header>
-        <!-- EDIT: replace each card with a real event (see README). Remove class "is-soon" once the date is set. -->
-        <ul class="cards cards--3">
-          <li class="card ev is-soon">
-            <div class="ev__date"><span>Date</span><b>TBA</b></div>
-            <div class="ev__body">
-              <span class="tag">Coming soon</span>
-              <h3>Sunday Worship Service</h3>
-              <p class="meta">Cubao, Quezon City</p>
-              <p>Join us for worship and the Word. Service times will be posted here.</p>
-            </div>
-          </li>
-          <li class="card ev is-soon">
-            <div class="ev__date"><span>Date</span><b>TBA</b></div>
-            <div class="ev__body">
-              <span class="tag">Coming soon</span>
-              <h3>Event title</h3>
-              <p class="meta">Place to be announced</p>
-              <p>Details for our next gathering will be posted here soon.</p>
-            </div>
-          </li>
-          <li class="card ev is-soon">
-            <div class="ev__date"><span>Date</span><b>TBA</b></div>
-            <div class="ev__body">
-              <span class="tag">Coming soon</span>
-              <h3>Event title</h3>
-              <p class="meta">Place to be announced</p>
-              <p>Details for our next gathering will be posted here soon.</p>
-            </div>
-          </li>
-        </ul>
+        <div class="split-head">
+          <h2 id="who-title" class="big lines reveal">
+            <span class="ln"><span class="dim">A family built on</span></span>
+            <span class="ln"><span>faith and <span class="acc">love</span></span></span>
+          </h2>
+          <p class="small reveal-fade">DDU – House of the Living God Church is a growing church family in Cubao, Quezon City. For sixteen years we have gathered to worship God, learn His Word and care for one another.</p>
+        </div>
+
+        <div class="who__grid">
+          <figure class="who__photo reveal-fade">
+            <img src="images/gallery/worship-lg.webp" alt="Church members praying together near the stage lights" width="960" height="1280" loading="lazy" decoding="async">
+            <figcaption class="tagline"><span>Psalm 127:1</span>“Except the <span class="sc">Lord</span> build the house, they labour in vain that build it.”</figcaption>
+          </figure>
+          <ol class="rows">
+            <li class="reveal-fade"><span class="no">01</span><div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Worship</h3><p>We gather to honor God together in song and prayer.</p></div></li>
+            <li class="reveal-fade"><span class="no">02</span><div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M12 7v6M9.5 9.5h5"/></svg>The Word</h3><p>We grow by studying and living out the Bible.</p></div></li>
+            <li class="reveal-fade"><span class="no">03</span><div><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg>Community</h3><p>We walk with each other, in good days and hard ones.</p></div></li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <!-- 4. RECENT EVENTS / ACTIVITIES -->
-    <section class="sec sec--tint win" id="recent" aria-labelledby="recent-title">
-      <div class="mist" aria-hidden="true"><span></span></div>
+    <!-- 3. UPCOMING EVENTS (sticky photo swaps as each event scrolls by) -->
+    <section class="sec up" id="upcoming" aria-labelledby="up-title">
       <div class="wrap">
-        <header class="head">
-          <p class="eyebrow">Looking back</p>
-          <h2 id="recent-title">Recent events &amp; <span class="grad">activities</span></h2>
-        </header>
-        <ul class="cards cards--2">
-          <li class="card rec">
-            <figure><img src="images/events/church-anniv-sm.webp" srcset="images/events/church-anniv-sm.webp 640w, images/events/church-anniv-lg.webp 1400w" sizes="(min-width:900px) 45vw, 92vw" alt="The DDU Cubao church family gathered for the anniversary group photo" width="640" height="480" loading="lazy" decoding="async"></figure>
-            <div class="rec__body">
-              <time datetime="2026-12-20">December 20, 2026</time>
-              <h3>DDU Cubao Church Anniversary</h3>
+        <div class="split-head">
+          <h2 id="up-title" class="big lines reveal">
+            <span class="ln"><span class="dim">Mark your calendar,</span></span>
+            <span class="ln"><span>come <span class="acc">as you are</span></span></span>
+          </h2>
+          <p class="small reveal-fade">Our next gatherings. Dates and times are posted here as soon as they are set.</p>
+        </div>
+
+        <div class="up__grid">
+          <!-- EDIT: one <article class="stage"> per event. data-img = its photo. -->
+          <div class="up__list">
+            <article class="stage" data-img="0">
+              <img class="stage__img" src="images/gallery/ashley-worship-leading-lg.webp" alt="" width="960" height="1280" loading="lazy" decoding="async">
+              <p class="badge"><span>01</span>Every week</p>
+              <h3 class="mid">Sunday worship <span class="acc">service</span></h3>
+              <p>Join us for praise, prayer and the preaching of the Word. Service time will be posted here.</p>
+              <ul class="ticks"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Date · Every Sunday</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time · To be announced</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>Place · Cubao, Quezon City</li></ul>
+            </article>
+            <article class="stage" data-img="1">
+              <img class="stage__img" src="images/gallery/prayer-lg.webp" alt="" width="960" height="1280" loading="lazy" decoding="async">
+              <p class="badge"><span>02</span>Coming soon</p>
+              <h3 class="mid">Event <span class="acc">title</span></h3>
+              <p>Details for our next gathering will be posted here soon.</p>
+              <ul class="ticks"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Date · To be announced</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time · To be announced</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>Place · To be announced</li></ul>
+            </article>
+            <article class="stage" data-img="2">
+              <img class="stage__img" src="images/gallery/gathering-lg.webp" alt="" width="1280" height="960" loading="lazy" decoding="async">
+              <p class="badge"><span>03</span>Coming soon</p>
+              <h3 class="mid">Event <span class="acc">title</span></h3>
+              <p>Details for our next gathering will be posted here soon.</p>
+              <ul class="ticks"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Date · To be announced</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time · To be announced</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>Place · To be announced</li></ul>
+            </article>
+          </div>
+          <div class="up__sticky" aria-hidden="true">
+            <div class="up__frame" id="up-frame">
+              <img src="images/gallery/ashley-worship-leading-lg.webp" alt="" class="on" loading="lazy" decoding="async">
+              <img src="images/gallery/prayer-lg.webp" alt="" loading="lazy" decoding="async">
+              <img src="images/gallery/gathering-lg.webp" alt="" loading="lazy" decoding="async">
+              <span class="up__label" id="up-label">Sunday worship</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RECENT EVENTS (pinned: 3D cards slide sideways as you scroll) -->
+    <section class="recent" id="recent" aria-labelledby="recent-title">
+      <div class="wrap recent__head">
+        <h2 id="recent-title" class="big lines reveal">
+          <span class="ln"><span class="dim">Recent events,</span></span>
+          <span class="ln"><span>moments of <span class="acc">grace</span></span></span>
+        </h2>
+        <p class="small reveal-fade">A look back at what God has done among us. Keep scrolling to move through each event.</p>
+      </div>
+      <div class="pin reel-pin" id="reel-pin">
+        <div class="pin__stage recent__stage">
+        <div class="reel" id="reel">
+          <!-- EDIT: one <article class="slide"> per event -->
+          <article class="slide">
+            <div class="slide__img"><img src="images/events/church-anniv-lg.webp" alt="The DDU Cubao church family gathered for the anniversary group photo" width="1400" height="1050" loading="lazy" decoding="async"></div>
+            <div class="slide__info">
+              <p class="kicker">Event 01 / 02</p>
+              <h3 class="mid">DDU Cubao church anniversary</h3>
+              <p class="kicker kicker--ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Date</p>
+              <p class="val"><time datetime="2026-12-20">December 20, 2026</time></p>
               <p>We celebrated sixteen years of God’s faithfulness with worship, fellowship and thanksgiving.</p>
             </div>
-          </li>
-          <li class="card rec">
-            <figure><img src="images/events/ddicfm-anniv-sm.webp" srcset="images/events/ddicfm-anniv-sm.webp 480w, images/events/ddicfm-anniv-lg.webp 1050w" sizes="(min-width:900px) 45vw, 92vw" alt="Worship on stage during the DDICFM anniversary celebration" width="480" height="640" loading="lazy" decoding="async"></figure>
-            <div class="rec__body">
-              <time datetime="2026-11-21">November 21, 2026</time>
-              <h3>DDICFM Anniversary</h3>
+          </article>
+          <article class="slide">
+            <div class="slide__img"><img src="images/events/ddicfm-anniv-lg.webp" alt="Worship on stage during the DDICFM anniversary celebration" width="1050" height="1400" loading="lazy" decoding="async"></div>
+            <div class="slide__info">
+              <p class="kicker">Event 02 / 02</p>
+              <h3 class="mid">DDICFM anniversary</h3>
+              <p class="kicker kicker--ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Date</p>
+              <p class="val"><time datetime="2026-11-21">November 21, 2026</time></p>
               <p>Our ministry family came together for the Divine Desert International Christian Family Ministry anniversary celebration.</p>
             </div>
-          </li>
-        </ul>
+          </article>
+        </div>
+        <div class="reel__nav">
+          <button type="button" class="arrow" id="reel-prev" aria-label="Previous event">‹</button>
+          <div class="reel__bar"><span id="reel-bar"></span></div>
+          <button type="button" class="arrow" id="reel-next" aria-label="Next event">›</button>
+        </div>
+      </div>
       </div>
     </section>
 
     <!-- 5. GALLERY -->
-    <section class="sec" id="gallery" aria-labelledby="gallery-title">
-      <div class="mist" aria-hidden="true"><span></span></div>
+    <section class="sec gallery" id="gallery" aria-labelledby="gallery-title">
       <div class="wrap">
-        <header class="head">
-          <p class="eyebrow">Gallery</p>
-          <h2 id="gallery-title">Moments of <span class="grad">grace</span></h2>
-        </header>
+        <div class="split-head">
+          <h2 id="gallery-title" class="big lines reveal">
+            <span class="ln"><span class="dim">Our church family,</span></span>
+            <span class="ln"><span>in <span class="acc">pictures</span></span></span>
+          </h2>
+          <p class="small reveal-fade">Worship nights, anniversaries, youth gatherings and ordinary Sundays. Tap any photo to see it full screen.</p>
+        </div>
         <ul class="gal" id="gal">
           <li><button type="button" data-full="images/gallery/pastor-lito-2-lg.webp"><img src="images/gallery/pastor-lito-2-sm.webp" alt="Pastor kneeling in prayer beside the Psalm 127:1 wall during worship" width="420" height="560" loading="lazy" decoding="async"></button></li>
           <li><button type="button" data-full="images/gallery/outdoor-lg.webp"><img src="images/gallery/outdoor-sm.webp" alt="Outdoor fellowship under the covered court with a guitar in the foreground" width="560" height="420" loading="lazy" decoding="async"></button></li>
@@ -216,24 +247,31 @@
           <li class="extra"><button type="button" data-full="images/gallery/john-jahbee-guitars-lg.webp"><img src="images/gallery/john-jahbee-guitars-sm.webp" alt="Two guitarists playing during worship" width="420" height="560" loading="lazy" decoding="async"></button></li>
         </ul>
         <div class="gal__more">
-          <button type="button" class="btn btn--ghost" id="gal-more" aria-expanded="false" aria-controls="gal">
-            <span id="gal-more-label">See more photos</span> <span id="gal-more-count" aria-hidden="true"></span>
+          <button type="button" class="btn btn--outline" id="gal-more" aria-expanded="false" aria-controls="gal">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8"/></svg><span id="gal-more-label">See more photos</span> <span id="gal-more-count" aria-hidden="true"></span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 6. TALK TO US -->
-    <section class="sec sec--brand win" id="contact" aria-labelledby="contact-title">
-      <div class="mist" aria-hidden="true"><span></span></div>
-      <div class="wrap contact">
+    <!-- 6. TALK TO US (full-width photo band opens out, then the form) -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="band win">
+        <img class="band__img" src="images/events/church-anniv-lg.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
+        <div class="wrap band__text">
+          <h2 id="contact-title" class="giant lines reveal">
+            <span class="ln"><span>We’d love to</span></span>
+            <span class="ln"><span>hear from you</span></span>
+          </h2>
+          <p class="band__stat"><b>16</b><span>Years of grace</span></p>
+        </div>
+      </div>
+      <div class="wrap contact__grid">
         <div class="contact__copy">
-          <p class="eyebrow eyebrow--light">Talk to us</p>
-          <h2 id="contact-title">We would love to <span>hear from you</span></h2>
-          <p>Have a prayer request, a question or want to visit? Send us a message and a member of our team will get back to you.</p>
+          <p class="small">Have a prayer request, a question or want to visit? Send us a message and a member of our team will get back to you.</p>
           <ul class="reach" id="reach">
-            <li><span class="ico" aria-hidden="true">⌖</span><div><b>Address</b><span>120 GM Building, Ermin Garcia, E. Rodriguez, Cubao, Quezon City</span></div></li>
-            <!-- Phone, email and Facebook are filled in from js/config.js -->
+            <li><span class="reach__ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><span class="kicker">Address</span><span>120 GM Building, Ermin Garcia, E. Rodriguez, Cubao, Quezon City</span></div></li>
+            <!-- Facebook, Instagram, phone and email are filled in from js/config.js -->
           </ul>
         </div>
         <form class="form" id="contact-form" novalidate>
@@ -261,28 +299,27 @@
           <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <label class="check"><input type="checkbox" id="f-consent" required>
             <span>I agree that the church may store my details to reply to this message. We use them for nothing else.</span></label>
-          <button class="btn btn--primary btn--block" type="submit" id="f-send">Send message</button>
+          <button class="btn btn--grad btn--block" type="submit" id="f-send">Send message<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4Z"/></svg></button>
           <p class="form__status" id="f-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
 
     <!-- 7. MAP -->
-    <section class="map" id="visit" aria-labelledby="visit-title">
-      <div class="mist" aria-hidden="true"><span></span></div>
+    <section class="sec map" id="visit" aria-labelledby="visit-title">
       <div class="wrap">
-        <header class="head head--left">
-          <p class="eyebrow">Find us</p>
-          <h2 id="visit-title">Visit <span class="grad">our church</span></h2>
-          <p>120 GM Building, Ermin Garcia, E. Rodriguez, Cubao, Quezon City</p>
-        </header>
+        <div class="split-head">
+          <h2 id="visit-title" class="big lines reveal">
+            <span class="ln"><span class="dim">Find us in</span></span>
+            <span class="ln"><span>Cubao, <span class="acc">Quezon City</span></span></span>
+          </h2>
+          <p class="small reveal-fade with-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>120 GM Building, Ermin Garcia, E. Rodriguez, Cubao, Quezon City</span></p>
+        </div>
         <div class="map__frame">
           <iframe title="Map to DDU – House of the Living God Church, Cubao" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=120+GM+Building+Ermin+Garcia+E.+Rodriguez+Cubao+Quezon+City&amp;output=embed"></iframe>
         </div>
-        <p class="map__btns">
-          <a class="btn btn--primary" href="https://maps.app.goo.gl/ZCJBkudJAP2PR6eQ6" target="_blank" rel="noopener">Open in Google Maps</a>
-        </p>
+        <p class="map__btns"><a class="btn btn--dark" href="https://maps.app.goo.gl/ZCJBkudJAP2PR6eQ6" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>Open in Google Maps<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
       </div>
     </section>
 
@@ -290,35 +327,56 @@
 
   <!-- 8. FOOTER -->
   <footer class="foot">
-    <div class="wrap foot__grid">
-      <div class="foot__brand">
-        <img src="images/logo.webp" alt="House of The Living God Church" width="260" height="119" loading="lazy">
-        <p>A church family in Cubao, Quezon City.</p>
+    <div class="wrap">
+      <div class="foot__cta">
+        <p class="foot__big">Come as you are<br><span>There is a seat for you</span></p>
+        <div class="foot__btns">
+          <a class="btn btn--light" href="#visit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>Visit us</a>
+          <a class="btn btn--ghost-light" href="#contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4Z"/></svg>Talk to us</a>
+        </div>
       </div>
-      <nav aria-label="Footer">
-        <h2>Explore</h2>
-        <ul>
-          <li><a href="#who">Who We Are</a></li>
-          <li><a href="#upcoming">Upcoming Events</a></li>
-          <li><a href="#recent">Recent Events</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#contact">Talk To Us</a></li>
-        </ul>
-      </nav>
-      <div>
-        <h2>Visit</h2>
-        <address>120 GM Building, Ermin Garcia,<br>E. Rodriguez, Cubao,<br>Quezon City</address>
-        <ul class="foot__social" id="foot-social"></ul>
+
+      <div class="foot__grid">
+        <div class="foot__brand">
+          <img src="images/logo-white.svg" alt="House of The Living God Church" width="890" height="401" loading="lazy">
+          <p>DDU – House of the Living God Church. A church family in Cubao, Quezon City.</p>
+          <ul class="foot__social" id="foot-social" aria-label="Social media"></ul>
+        </div>
+        <nav aria-label="Footer">
+          <p class="foot__title">Explore</p>
+          <ul class="foot__links">
+            <li><a href="#who"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>Who We Are</a></li>
+            <li><a href="#upcoming"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Upcoming Events</a></li>
+            <li><a href="#recent"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg>Recent Events</a></li>
+            <li><a href="#gallery"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 8"/></svg>Gallery</a></li>
+            <li><a href="#contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4Z"/></svg>Talk To Us</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="foot__title">Visit</p>
+          <ul class="foot__info">
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <address>120 GM Building, Ermin Garcia,<br>E. Rodriguez, Cubao, Quezon City</address></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Sunday worship · time to be announced</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              <a href="https://maps.app.goo.gl/ZCJBkudJAP2PR6eQ6" target="_blank" rel="noopener">Get directions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot__bottom">
+        <p>© <span id="yr">2026</span> DDU – House of the Living God Church. All rights reserved.</p>
+        <a class="totop" href="#home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a>
       </div>
     </div>
-    <p class="foot__copy">© <span id="yr">2026</span> DDU – House of the Living God Church. All rights reserved.</p>
   </footer>
 
   <!-- LIGHTBOX -->
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
     <button class="lb__x" id="lb-close" type="button" aria-label="Close">×</button>
     <button class="lb__nav lb__prev" id="lb-prev" type="button" aria-label="Previous photo">‹</button>
-    <figure class="lb__stage" id="lb-stage"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <figure class="lb__stage"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
     <button class="lb__nav lb__next" id="lb-next" type="button" aria-label="Next photo">›</button>
   </div>
 

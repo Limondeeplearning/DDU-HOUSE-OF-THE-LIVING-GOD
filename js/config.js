@@ -6,7 +6,10 @@ window.SITE = {
   CONTACT_ENDPOINT: "",
   phone: "",      // e.g. "+63 900 000 0000"
   email: "",      // e.g. "hello@yourchurch.ph"
-  facebook: "",   // e.g. "https://www.facebook.com/yourpage"
+  facebook: "https://www.facebook.com/profile.php?id=100064471104651",
+  facebookLabel: "Message us on Facebook",
+  instagram: "https://www.instagram.com/ddicfmcubao_official/",
+  instagramLabel: "@ddicfmcubao_official",
   youtube: "",
-  instagram: ""
+  youtubeLabel: "Watch on YouTube"
 };

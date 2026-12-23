@@ -13,7 +13,7 @@
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   } catch (e) { return; }
   if (!renderer.getContext()) return;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2)); // render sharp, even on 1x screens
   box.appendChild(renderer.domElement);
   box.classList.add('is-3d');
 
@@ -22,20 +22,19 @@
   camera.position.set(0, 0, 5.2);
 
   /* ---- build the extruded mark ---- */
-  function toShape(pts) {
+  // each outline is a list of commands: ['M',x,y], ['L',x,y] or ['C',x1,y1,x2,y2,x,y]
+  var shapes = window.MARK.paths.map(function (cmds) {
     var s = new THREE.Shape();
-    s.moveTo(pts[0][0], pts[0][1]);
-    for (var i = 1; i < pts.length; i++) s.lineTo(pts[i][0], pts[i][1]);
+    cmds.forEach(function (c) {
+      if (c[0] === 'M') s.moveTo(c[1], c[2]);
+      else if (c[0] === 'L') s.lineTo(c[1], c[2]);
+      else s.bezierCurveTo(c[1], c[2], c[3], c[4], c[5], c[6]);
+    });
     s.closePath();
-    return s;
-  }
-  var shapes = window.MARK.shapes.map(function (sh) {
-    var s = toShape(sh.o);
-    sh.h.forEach(function (h) { s.holes.push(new THREE.Path(h.map(function (p) { return new THREE.Vector2(p[0], p[1]); }))); });
     return s;
   });
   var geo = new THREE.ExtrudeGeometry(shapes, {
-    depth: 0.16, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.022, bevelSegments: 3, curveSegments: 4
+    depth: 0.16, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.022, bevelSegments: 4, curveSegments: 10
   });
   geo.center();
 
@@ -85,9 +84,10 @@
   }
   window.addEventListener('pointermove', function (e) { aim(e.clientX, e.clientY); }, { passive: true });
   window.addEventListener('touchmove', function (e) { if (e.touches[0]) aim(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  var hero = document.getElementById('home');
   window.addEventListener('scroll', function () {
-    var hero = document.getElementById('home');
-    scrollP = Math.max(0, Math.min(1, window.pageYOffset / (hero.offsetHeight || 1)));
+    var span = hero.offsetHeight - window.innerHeight;
+    scrollP = span > 0 ? Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / span)) : 0;
     if (!running) draw(performance.now());
   }, { passive: true });
 
@@ -95,11 +95,12 @@
     var t = now / 1000;
     px += (tx - px) * 0.06; py += (ty - py) * 0.06;
     var idle = reduce ? 0 : Math.sin(t * 0.5) * 0.28;
-    group.rotation.y = idle + px * 0.55 + scrollP * Math.PI * 1.1;
-    group.rotation.x = -0.12 + py * 0.35 + scrollP * 0.4;
+    var sp = Math.max(0, Math.min(1, (scrollP - 0.22) / 0.36)); sp = sp * sp * (3 - 2 * sp); // one full turn while the message changes, then face front again
+    group.rotation.y = idle + px * 0.55 + sp * Math.PI * 2;
+    group.rotation.x = -0.12 + py * 0.35;
     group.rotation.z = reduce ? 0 : Math.sin(t * 0.35) * 0.03;
     group.position.y = reduce ? 0 : Math.sin(t * 0.9) * 0.05;
-    group.position.z = -scrollP * 2.2;
+    group.position.z = -scrollP * 0.5;
     glint.position.x = Math.sin(t * 0.7) * 2.2 + px * 1.5;
     glint.position.y = Math.cos(t * 0.5) * 1.2 - py * 1.2;
     renderer.render(scene, camera);
