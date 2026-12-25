@@ -58,7 +58,7 @@ h1,h2,h3,p{margin:0}
   padding:8px 7px 8px 8px;border-radius:99px}
 /* the glass lives on a layer behind the nav, so the drop-down menu can have its own frosted glass too */
 .nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
-  background:linear-gradient(120deg,rgba(255,255,255,.66),rgba(236,226,245,.52));
+  background:linear-gradient(120deg,rgba(255,255,255,.8),rgba(240,232,247,.7));
   -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
   border:1px solid rgba(255,255,255,.75);
   box-shadow:0 8px 24px -16px rgba(28,26,43,.35),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(59,30,84,.06)}
@@ -88,8 +88,20 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- 1. HEADER ---------- */
 .hero{height:240vh;background:var(--bg)}
-.hero__stage{background:radial-gradient(90% 60% at 70% 45%,#fff,var(--bg) 70%)}
-.hero__art{position:absolute;left:50%;top:12%;width:min(66vw,340px);transform:translateX(-50%);transition:transform 1.3s var(--ease);z-index:2}
+/* glassy purple-to-white fade: deep purple at the top melting into the page white, with a soft diagonal glass sheen */
+.hero__stage{background:
+  linear-gradient(115deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.14) 40%,rgba(255,255,255,0) 52%),
+  linear-gradient(180deg,#3B1E54 0%,#4d2e69 14%,#8f78ab 32%,#d4c8e2 48%,#ede8f2 60%,var(--bg) 74%)}
+.hero__stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 40% at 50% 0%,rgba(140,196,242,.22),rgba(140,196,242,0) 70%)}
+/* the logo sits on a frosted glass pane so it reads on the purple */
+.hero__art::before{content:"";position:absolute;inset:-12% -10% -8%;z-index:-1;border-radius:32px;
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.38));
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 28px 56px -32px rgba(28,26,43,.45),inset 0 1px 0 rgba(255,255,255,.9)}
+.hero .dim{color:#8a74a3}
+.hero__msg .small{color:#4f4262}
+.hero__art{position:absolute;left:50%;top:14%;width:min(62vw,320px);transform:translateX(-50%);transition:transform 1.3s var(--ease);z-index:2}
 .logo3d{position:relative;width:100%;aspect-ratio:410/300}
 .logo3d canvas{position:absolute;inset:-14% -10%;width:120%!important;height:128%!important;display:block}
 .logo3d__fallback{width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(20,82,127,.28))}
@@ -351,7 +363,8 @@ h1,h2,h3,p{margin:0}
   .split-head{grid-template-columns:1.4fr 1fr;align-items:end;gap:60px;margin-bottom:64px}
   .split-head .small{justify-self:end}
   /* header: logo on the right, message A on the left; then the logo slides left and message B comes in on the right */
-  .hero__art{left:auto;right:6vw;top:50%;width:min(40vw,600px);transform:translate3d(0,-50%,0)}
+  .hero__art{left:auto;right:7vw;top:52%;width:min(34vw,500px);transform:translate3d(0,-50%,0)}
+  .hero__art::before{inset:-9% -8% -7%}
   .hero.show-b .hero__art{transform:translate3d(-46vw,-50%,0)}
   .hero__msg{left:var(--gut);right:auto;bottom:auto;top:50%;transform:translateY(-38%);max-width:46vw}
   .hero__msg--b{left:auto;right:var(--gut);text-align:right}
